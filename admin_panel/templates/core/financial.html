@@ -1,0 +1,488 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Financial Impact - {{ site_settings.site_name|default:"AJ Poultry" }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Financial & Social Impact</h1>
+        <p>Our commitment to sustainable growth and community development</p>
+    </div>
+</section>
+
+<!-- Financial Projections -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2>Financial Growth Projections</h2>
+            <p>Our roadmap for sustainable growth and value creation (Years 1-5)</p>
+        </div>
+        <div class="financial-chart-container">
+            <canvas id="financialChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- Business Value Addition -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Business Value Addition</h2>
+            <p>Creating value for our stakeholders, community, and environment</p>
+        </div>
+        
+        <div class="value-addition-grid">
+            <div class="value-item">
+                <div class="value-icon-large">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Employment Generation</h3>
+                <ul>
+                    <li>52+ direct jobs created</li>
+                    <li>3x indirect employment multiplier</li>
+                    <li>Youth & women empowerment</li>
+                    <li>Skills development programs</li>
+                    <li>Career advancement opportunities</li>
+                </ul>
+                <div class="value-impact">
+                    <span class="impact-badge">Current Impact</span>
+                    <span class="impact-number">52+</span>
+                    <span class="impact-label">Direct Jobs</span>
+                </div>
+            </div>
+            
+            <div class="value-item">
+                <div class="value-icon-large">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3>Economic Growth</h3>
+                <ul>
+                    <li>Ksh 405M+ total investment</li>
+                    <li>Local supply chain development</li>
+                    <li>Market linkages created</li>
+                    <li>Infrastructure development</li>
+                    <li>Export potential unlocked</li>
+                </ul>
+                <div class="value-impact">
+                    <span class="impact-badge">Current Impact</span>
+                    <span class="impact-number">405M+</span>
+                    <span class="impact-label">Total Investment</span>
+                </div>
+            </div>
+            
+            <div class="value-item">
+                <div class="value-icon-large">
+                    <i class="fas fa-egg"></i>
+                </div>
+                <h3>Food Security</h3>
+                <ul>
+                    <li>50,000+ layers currently</li>
+                    <li>300,000+ layers target</li>
+                    <li>20,000+ broilers</li>
+                    <li>10,000 Kienyeji poultry</li>
+                    <li>Reduced import dependency</li>
+                </ul>
+                <div class="value-impact">
+                    <span class="impact-badge">Current Impact</span>
+                    <span class="impact-number">70,000+</span>
+                    <span class="impact-label">Birds Raised</span>
+                </div>
+            </div>
+            
+            <div class="value-item">
+                <div class="value-icon-large">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Environmental Sustainability</h3>
+                <ul>
+                    <li>Biogas from poultry waste</li>
+                    <li>Solar energy integration</li>
+                    <li>Water conservation systems</li>
+                    <li>Zero pollution policy</li>
+                    <li>Carbon footprint reduction</li>
+                </ul>
+                <div class="value-impact">
+                    <span class="impact-badge">Current Impact</span>
+                    <span class="impact-number">Carbon</span>
+                    <span class="impact-label">Neutral</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Impact Metrics with Pie Chart -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2>Social Impact Dashboard</h2>
+            <p>Measuring our contribution to society and community development</p>
+        </div>
+        
+        <div class="impact-dashboard">
+            <div class="impact-chart-container">
+                <h3>Impact Distribution</h3>
+                <canvas id="impactPieChart"></canvas>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #2d5a3d;"></span>
+                        <span>Employment (35%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #d4a747;"></span>
+                        <span>Economic Growth (40%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #e74c3c;"></span>
+                        <span>Food Security (18%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #9b59b6;"></span>
+                        <span>Women Empowerment (67%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #27ae60;"></span>
+                        <span>Sustainability (25%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #f39c12;"></span>
+                        <span>Community Dev (20%)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="impact-metrics">
+                <h3>Progress Towards Goals</h3>
+                {% for metric in impact_metrics %}
+                <div class="metric-progress">
+                    <div class="metric-header">
+                        <span class="metric-icon"><i class="{{ metric.icon }}"></i></span>
+                        <span class="metric-title">{{ metric.title }}</span>
+                        <span class="metric-value">{{ metric.current_value }}</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ metric.percentage }}%; background: {{ metric.color }};"></div>
+                    </div>
+                    <div class="metric-target">
+                        <span>Target: {{ metric.target_value }}</span>
+                        <span>{{ metric.percentage }}% Complete</span>
+                    </div>
+                    <div class="metric-description">{{ metric.description|safe }}</div>
+                </div>
+                {% empty %}
+                <p>No impact metrics available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Community Impact Stories -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Community Impact Stories</h2>
+            <p>Real stories of how AJ Poultry is making a difference</p>
+        </div>
+        
+        <div class="community-grid">
+            {% for story in community_stories %}
+            <div class="community-card {% if story.is_featured %}featured{% endif %}">
+                {% if story.image %}
+                <div class="community-image">
+                    <img src="{{ story.image.url }}" alt="{{ story.title }}">
+                </div>
+                {% endif %}
+                <div class="community-content">
+                    <div class="community-category">
+                        <span class="category-badge">{{ story.get_impact_category_display }}</span>
+                        {% if story.is_featured %}
+                        <span class="featured-badge">Featured</span>
+                        {% endif %}
+                    </div>
+                    <h3>{{ story.title }}</h3>
+                    <div class="community-description">{{ story.description|safe }}</div>
+                    <div class="community-meta">
+                        {% if story.beneficiary_count %}
+                        <span><i class="fas fa-users"></i> {{ story.beneficiary_count }}</span>
+                        {% endif %}
+                        {% if story.location %}
+                        <span><i class="fas fa-map-marker-alt"></i> {{ story.location }}</span>
+                        {% endif %}
+                        <span><i class="fas fa-calendar"></i> {{ story.date|date:"F Y" }}</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="community-card">
+                <div class="community-content">
+                    <h3>Coming Soon</h3>
+                    <p>Community impact stories will be shared here as we continue to grow and make a difference.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Economic Impact Summary -->
+<section class="section-padding">
+    <div class="container">
+        <div class="impact-summary">
+            <div class="summary-header">
+                <h2>Economic Impact Summary</h2>
+                <p>AJ Poultry's contribution to local and national economy</p>
+            </div>
+            
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-number">Ksh 405M+</div>
+                    <div class="summary-label">Total Investment</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-number">52+</div>
+                    <div class="summary-label">Direct Jobs</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-number">3x</div>
+                    <div class="summary-label">Employment Multiplier</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-number">70,000+</div>
+                    <div class="summary-label">Birds Raised</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-number">390,000+</div>
+                    <div class="summary-label">Target Birds</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-number">Ksh 985M+</div>
+                    <div class="summary-label">Projected Revenue (Year 5)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section" style="background: linear-gradient(135deg, #1a3a2a, #2d5a3d); color: white; padding: 60px 0;">
+    <div class="container text-center">
+        <h2 style="color: white; font-size: 2.5rem;">Join Us in Making a Difference</h2>
+        <p style="color: rgba(255,255,255,0.8); font-size: 1.2rem; max-width: 600px; margin: 20px auto;">
+            Together, we can create sustainable prosperity for our community and beyond.
+        </p>
+        <a href="{% url 'contact' %}" class="btn btn-primary" style="background: #d4a747; color: #1a3a2a; font-size: 1.1rem; padding: 15px 40px;">
+            <i class="fas fa-handshake"></i> Partner With Us
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Financial Chart (Bar Chart)
+        const ctx = document.getElementById('financialChart');
+        if (ctx) {
+            // Try to fetch data from API
+            fetch('/admin-panel/financial/?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        const years = data.map(d => d.year);
+                        const revenues = data.map(d => d.revenue);
+                        const netEarnings = data.map(d => d.net_earnings);
+                        
+                        new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: years.map(y => `Year ${y}`),
+                                datasets: [
+                                    {
+                                        label: 'Revenue (Ksh)',
+                                        data: revenues,
+                                        backgroundColor: 'rgba(45, 90, 61, 0.8)',
+                                        borderColor: 'rgba(45, 90, 61, 1)',
+                                        borderWidth: 2
+                                    },
+                                    {
+                                        label: 'Net Earnings (Ksh)',
+                                        data: netEarnings,
+                                        backgroundColor: 'rgba(212, 167, 71, 0.8)',
+                                        borderColor: 'rgba(212, 167, 71, 1)',
+                                        borderWidth: 2
+                                    }
+                                ]
+                            },
+                            options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            font: { size: 14, weight: 'bold' }
+                                        }
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: 'Financial Growth Projections (Years 1-5)',
+                                        font: { size: 16, weight: 'bold' }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        ticks: {
+                                            callback: function(value) {
+                                                return 'Ksh ' + (value/1000000).toFixed(0) + 'M';
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    } else {
+                        useFallbackFinancialData(ctx);
+                    }
+                })
+                .catch(() => {
+                    useFallbackFinancialData(ctx);
+                });
+        }
+        
+        function useFallbackFinancialData(ctx) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+                    datasets: [
+                        {
+                            label: 'Revenue (Ksh)',
+                            data: [259740000, 425040000, 689040000, 877140000, 985740000],
+                            backgroundColor: 'rgba(45, 90, 61, 0.8)',
+                            borderColor: 'rgba(45, 90, 61, 1)',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Net Earnings (Ksh)',
+                            data: [-28334636, 34107986, 64443772, 128475826, 159054978],
+                            backgroundColor: 'rgba(212, 167, 71, 0.8)',
+                            borderColor: 'rgba(212, 167, 71, 1)',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { size: 14, weight: 'bold' }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Financial Growth Projections (Years 1-5)',
+                            font: { size: 16, weight: 'bold' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'Ksh ' + (value/1000000).toFixed(0) + 'M';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Impact Pie Chart
+        const pieCtx = document.getElementById('impactPieChart');
+        if (pieCtx) {
+            // Try to fetch impact data
+            fetch('/admin-panel/impact/?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        const labels = data.map(d => d.title);
+                        const percentages = data.map(d => d.percentage);
+                        const colors = data.map(d => d.color || '#2d5a3d');
+                        
+                        new Chart(pieCtx, {
+                            type: 'doughnut',
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    data: percentages,
+                                    backgroundColor: colors,
+                                    borderWidth: 2,
+                                    borderColor: '#ffffff'
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom',
+                                        labels: {
+                                            font: { size: 12, weight: 'bold' },
+                                            padding: 15
+                                        }
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: 'Social Impact Distribution',
+                                        font: { size: 16, weight: 'bold' }
+                                    }
+                                }
+                            }
+                        });
+                    } else {
+                        useFallbackPieData(pieCtx);
+                    }
+                })
+                .catch(() => {
+                    useFallbackPieData(pieCtx);
+                });
+        }
+        
+        function useFallbackPieData(ctx) {
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Employment', 'Economic Growth', 'Food Security', 'Women Empowerment', 'Sustainability', 'Community Development'],
+                    datasets: [{
+                        data: [35, 40, 18, 67, 25, 20],
+                        backgroundColor: ['#2d5a3d', '#d4a747', '#e74c3c', '#9b59b6', '#27ae60', '#f39c12'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 12, weight: 'bold' },
+                                padding: 15
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Social Impact Distribution',
+                            font: { size: 16, weight: 'bold' }
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

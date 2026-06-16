@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gallery - {{ site_settings.site_name|default:"AJ Poultry" }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Gallery</h1>
+        <p>A glimpse into our state-of-the-art facilities</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <!-- Category Filter -->
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">All Images</button>
+            {% for category in categories %}
+            <button class="filter-btn" data-filter="{{ category|slugify }}">{{ category }}</button>
+            {% endfor %}
+        </div>
+        
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+            {% for image in gallery_images %}
+            <div class="gallery-item" data-category="{{ image.category|slugify }}">
+                {% if image.image %}
+                <img src="{{ image.image.url }}" alt="{{ image.title|default:'Gallery image' }}">
+                {% else %}
+                <div style="background: linear-gradient(135deg, #1a3a2a, #2d5a3d); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; flex-direction: column;">
+                    <i class="fas fa-image" style="font-size: 4rem; opacity: 0.5; margin-bottom: 10px;"></i>
+                    <span style="opacity: 0.7;">{{ image.title|default:"Image coming soon" }}</span>
+                </div>
+                {% endif %}
+                <div class="gallery-item-overlay">
+                    {% if image.title %}
+                    <h4>{{ image.title }}</h4>
+                    {% endif %}
+                    {% if image.description %}
+                    <p>{{ image.description|truncatechars:60 }}</p>
+                    {% endif %}
+                    {% if image.category %}
+                    <span class="gallery-category">{{ image.category }}</span>
+                    {% endif %}
+                    {% if image.image %}
+                    <button class="gallery-view-btn" onclick="openLightbox('{{ image.image.url }}', '{{ image.title|default:"" }}', '{{ image.description|default:""|escapejs }}')">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/2d5a3d/ffffff?text=AJ+Poultry" alt="Gallery placeholder">
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/2d5a3d/ffffff?text=AJ+Poultry" alt="Gallery placeholder">
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/2d5a3d/ffffff?text=AJ+Poultry" alt="Gallery placeholder">
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/2d5a3d/ffffff?text=AJ+Poultry" alt="Gallery placeholder">
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <div class="lightbox-content">
+        <img id="lightbox-image" src="" alt="">
+        <div id="lightbox-caption"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function openLightbox(src, title, description) {
+        if (!src) {
+            alert('Image not available yet. Please check back later.');
+            return;
+        }
+        document.getElementById('lightbox-image').src = src;
+        document.getElementById('lightbox-caption').innerHTML = 
+            '<h3>' + title + '</h3><p>' + description + '</p>';
+        document.getElementById('lightbox').style.display = 'flex';
+    }
+    
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        // Gallery filtering
+        const filterBtns = document.querySelectorAll('.gallery-filters .filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

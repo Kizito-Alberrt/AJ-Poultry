@@ -1,0 +1,123 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% load static %}
+
+{% block title %}Settings - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Site Settings</h2>
+        <p>Manage your website settings</p>
+    </div>
+</div>
+
+<div class="settings-form">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-section">
+            <h3>Basic Information</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.site_name.id_for_label }}">Site Name</label>
+                    {{ form.site_name }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.site_tagline.id_for_label }}">Tagline</label>
+                    {{ form.site_tagline }}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.logo.id_for_label }}">Logo</label>
+                    {{ form.logo }}
+                    {% if form.instance.logo %}
+                    <p class="current-file">Current: {{ form.instance.logo.name }}</p>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.favicon.id_for_label }}">Favicon</label>
+                    {{ form.favicon }}
+                    {% if form.instance.favicon %}
+                    <p class="current-file">Current: {{ form.instance.favicon.name }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>Contact Information</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">Email</label>
+                    {{ form.email }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.phone.id_for_label }}">Phone</label>
+                    {{ form.phone }}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.address.id_for_label }}">Address</label>
+                    {{ form.address }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.location.id_for_label }}">Location</label>
+                    {{ form.location }}
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>Content</h3>
+            <div class="form-group">
+                <label for="{{ form.about_text.id_for_label }}">About Text</label>
+                {{ form.about_text }}
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.mission.id_for_label }}">Mission</label>
+                    {{ form.mission }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.vision.id_for_label }}">Vision</label>
+                    {{ form.vision }}
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="{{ form.core_values.id_for_label }}">Core Values</label>
+                {{ form.core_values }}
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>Social Media</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.facebook_url.id_for_label }}">Facebook URL</label>
+                    {{ form.facebook_url }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.twitter_url.id_for_label }}">Twitter URL</label>
+                    {{ form.twitter_url }}
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.instagram_url.id_for_label }}">Instagram URL</label>
+                    {{ form.instagram_url }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.youtube_url.id_for_label }}">YouTube URL</label>
+                    {{ form.youtube_url }}
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

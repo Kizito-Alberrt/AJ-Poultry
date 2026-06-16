@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Products - {{ site_settings.site_name|default:"AJ Poultry" }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Our Products</h1>
+        <p>Premium poultry products for discerning customers</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <!-- Category Filter -->
+        <div class="product-filters">
+            <button class="filter-btn active" data-filter="all">All Products</button>
+            {% for category in categories %}
+            <button class="filter-btn" data-filter="{{ category.slug }}">{{ category.name }}</button>
+            {% endfor %}
+        </div>
+        
+        <!-- Products Grid -->
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card" data-category="{{ product.category.slug }}">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <div style="background: #f0f2f5; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #2d5a3d;">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    {% endif %}
+                    {% if product.category %}
+                    <span class="product-badge">{{ product.category.name }}</span>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <div class="product-description">{{ product.description|safe|truncatewords_html:20 }}</div>
+                    {% if product.price %}
+                    <div class="product-price">{{ product.price }} {{ product.unit }}</div>
+                    {% endif %}
+                    {% if product.features %}
+                    <div class="product-features">{{ product.features|safe }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-egg" style="font-size: 4rem; padding: 2rem;"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Premium Eggs</h3>
+                    <p>Grade AA eggs from our ISA Brown layers</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-drumstick" style="font-size: 4rem; padding: 2rem;"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Broiler Meat</h3>
+                    <p>Fresh, high-quality chicken meat from Cobb 500 broilers</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-flask" style="font-size: 4rem; padding: 2rem;"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Eggshell Flour</h3>
+                    <p>Rich in calcium for animal feed production</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-cut" style="font-size: 4rem; padding: 2rem;"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Assorted Chicken Cuttings</h3>
+                    <p>Premium cuts for hotels and restaurants</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Products Description -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Product Value Addition</h2>
+            <p>Our commitment to quality at every stage</p>
+        </div>
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-egg"></i></div>
+                <h3>Whole Eggs</h3>
+                <p>60% of our daily production is sold as whole eggs, cleaned, sorted, and packed in trays for local and high-end markets.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-flask"></i></div>
+                <h3>Processed Eggs</h3>
+                <p>40% of production goes into processing - separating egg white and yolk, pasteurized and packed for bakery factories.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-powder"></i></div>
+                <h3>Egg Shell Flour</h3>
+                <p>95% calcium carbonate content, processed into powder for animal feed production.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-drumstick-bite"></i></div>
+                <h3>Broiler Meat</h3>
+                <p>Processed into assorted cuts, marinated, and ready-to-eat products for premium markets.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Product filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

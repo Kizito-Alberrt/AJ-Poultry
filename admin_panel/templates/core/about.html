@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - {{ site_settings.site_name|default:"AJ Poultry" }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>About Us</h1>
+        <p>Learn more about AJ Poultry Limited</p>
+    </div>
+</section>
+
+<!-- Business Summary -->
+<section class="section-padding">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-content">
+                <h2>Who We Are</h2>
+                {% if company_profile %}
+                <div>{{ company_profile.business_summary|safe }}</div>
+                {% else %}
+                <p>AJ Poultry Ltd is a dynamic and forward-thinking poultry farming venture founded by three dedicated family members, Selina Sidi Kalume, Farida Karisa Katana and Karisa Kalume Karisa. Situated in the heart of Weru, Malindi Constituency, Kilifi County, Kenya, the company specializes in the production of high-quality layers and broilers, with a mission to contribute to local food security and economic growth.</p>
+                {% endif %}
+                
+                <h3>Our Mission</h3>
+                {% if site_settings.mission %}
+                <div>{{ site_settings.mission|safe }}</div>
+                {% else %}
+                <p>To adopt commercially oriented, innovative and modern poultry production supply chains.</p>
+                {% endif %}
+                
+                <h3>Our Vision</h3>
+                {% if site_settings.vision %}
+                <div>{{ site_settings.vision|safe }}</div>
+                {% else %}
+                <p>To be a premier poultry farm in Kilifi County and beyond.</p>
+                {% endif %}
+            </div>
+            <div class="about-image">
+                {% if site_settings.logo %}
+                <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.site_name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/600x400/2d5a3d/ffffff?text=AJ+Poultry" alt="AJ Poultry">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Legal Information -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Legal Status & Ownership</h2>
+        </div>
+        <div class="legal-grid">
+            <div class="legal-card">
+                <h3>Registration</h3>
+                {% if company_profile %}
+                <p><strong>Registration Number:</strong> {{ company_profile.registration_number }}</p>
+                <p><strong>Incorporation Date:</strong> {{ company_profile.incorporation_date }}</p>
+                <div>{{ company_profile.legal_status|safe }}</div>
+                {% else %}
+                <p><strong>Registration Number:</strong> PVT-5JUE9MZL</p>
+                <p><strong>Incorporation Date:</strong> August 8, 2023</p>
+                <p>AJ Poultry Ltd is a legally registered and incorporated company under the laws of Kenya, the Companies Act, 2015.</p>
+                {% endif %}
+            </div>
+            <div class="legal-card">
+                <h3>Shareholding Structure</h3>
+                {% if company_profile %}
+                <div>{{ company_profile.shareholding_structure|safe }}</div>
+                {% else %}
+                <ul>
+                    <li><strong>Selina Sidi Kalume</strong> - Director/Shareholder - 600 shares</li>
+                    <li><strong>Farida Karisa Katana</strong> - Director/Shareholder - 200 shares</li>
+                    <li><strong>Karisa Kalume Karisa</strong> - Director/Shareholder - 200 shares</li>
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<!-- Team Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Team</h2>
+            <p>Meet the dedicated professionals behind AJ Poultry</p>
+        </div>
+        <div class="team-grid">
+            {% for member in team_members %}
+            <div class="team-card">
+                <div class="team-photo">
+                    {% if member.photo %}
+                    <img src="{{ member.photo.url }}" alt="{{ member.name }}">
+                    {% else %}
+                    <i class="fas fa-user" style="font-size: 4rem; padding: 2rem; color: #2d5a3d;"></i>
+                    {% endif %}
+                </div>
+                <h3>{{ member.name }}</h3>
+                <p class="team-position">{{ member.position }}</p>
+                <div class="team-bio">{{ member.bio|safe|truncatewords_html:20 }}</div>
+                {% if member.email or member.phone %}
+                <div class="team-contact">
+                    {% if member.email %}<p><i class="fas fa-envelope"></i> {{ member.email }}</p>{% endif %}
+                    {% if member.phone %}<p><i class="fas fa-phone"></i> {{ member.phone }}</p>{% endif %}
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-user" style="font-size: 4rem; padding: 2rem; color: #2d5a3d;"></i>
+                </div>
+                <h3>Selina Sidi Kalume</h3>
+                <p class="team-position">Director/Shareholder</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-user" style="font-size: 4rem; padding: 2rem; color: #2d5a3d;"></i>
+                </div>
+                <h3>Farida Karisa Katana</h3>
+                <p class="team-position">Director/Shareholder</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-user" style="font-size: 4rem; padding: 2rem; color: #2d5a3d;"></i>
+                </div>
+                <h3>Karisa Kalume Karisa</h3>
+                <p class="team-position">Director/Shareholder</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

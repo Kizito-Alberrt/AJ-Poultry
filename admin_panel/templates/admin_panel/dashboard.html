@@ -1,0 +1,110 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Welcome to the AJ Poultry admin panel</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-images"></i></div>
+        <div class="stat-value">{{ hero_slides_count }}</div>
+        <div class="stat-label">Hero Slides</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+        <div class="stat-value">{{ statistics_count }}</div>
+        <div class="stat-label">Statistics</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-box"></i></div>
+        <div class="stat-value">{{ products_count }}</div>
+        <div class="stat-label">Products</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-value">{{ team_count }}</div>
+        <div class="stat-label">Team Members</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-images"></i></div>
+        <div class="stat-value">{{ gallery_count }}</div>
+        <div class="stat-label">Gallery Images</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="stat-value">{{ financial_count }}</div>
+        <div class="stat-label">Financial Records</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-question-circle"></i></div>
+        <div class="stat-value">{{ faqs_count }}</div>
+        <div class="stat-label">FAQs</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-star"></i></div>
+        <div class="stat-value">{{ testimonials_count }}</div>
+        <div class="stat-label">Testimonials</div>
+    </div>
+</div>
+
+<div class="dashboard-sections">
+    <div class="section-card">
+        <h3>Recent Hero Slides</h3>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for slide in recent_hero_slides %}
+                <tr>
+                    <td>{{ slide.title }}</td>
+                    <td><span class="badge {% if slide.is_active %}badge-success{% else %}badge-danger{% endif %}">{% if slide.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+                    <td>
+                        <a href="{% url 'admin_hero_slide_edit' slide.pk %}" class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center">No hero slides found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="section-card">
+        <h3>Recent Statistics</h3>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Label</th>
+                    <th>Value</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in recent_statistics %}
+                <tr>
+                    <td>{{ stat.label }}</td>
+                    <td>{{ stat.value }}{{ stat.suffix }}</td>
+                    <td><span class="badge badge-info">{{ stat.get_category_display }}</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center">No statistics found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,509 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - {{ site_settings.site_name|default:"AJ Poultry" }}{% endblock %}
+
+{% block content %}
+<!-- Hero Carousel -->
+<section class="hero-carousel">
+    <div class="carousel-container">
+        <div class="carousel-slides">
+            {% for slide in hero_slides %}
+            <div class="carousel-slide {% if forloop.first %}active{% endif %}" 
+                 style="background-image: {% if slide.image %}linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{{ slide.image.url }}'){% else %}linear-gradient(135deg, #1a3a2a, #2d5a3d){% endif %};">
+                <div class="container">
+                    <div class="slide-content">
+                        <h1>{{ slide.title }}</h1>
+                        <p>{{ slide.subtitle }}</p>
+                        <div class="slide-description">{{ slide.description|safe }}</div>
+                        {% if slide.button_text and slide.button_url %}
+                        <a href="{{ slide.button_url }}" class="btn btn-primary">{{ slide.button_text }}</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="carousel-slide active" style="background: linear-gradient(135deg, #1a3a2a, #2d5a3d);">
+                <div class="container">
+                    <div class="slide-content">
+                        <h1>{{ site_settings.site_name|default:"AJ Poultry Limited" }}</h1>
+                        <p>{{ site_settings.site_tagline|default:"The Gold Standard of Poultry Flavor" }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if hero_slides|length > 1 %}
+        <button class="carousel-prev"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-next"><i class="fas fa-chevron-right"></i></button>
+        <div class="carousel-dots">
+            {% for slide in hero_slides %}
+            <span class="dot {% if forloop.first %}active{% endif %}" data-index="{{ forloop.counter0 }}"></span>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Statistics / Key Metrics -->
+<section class="statistics section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Numbers</h2>
+            <p>Key metrics that define our commitment to excellence</p>
+        </div>
+        <div class="stat-grid">
+            {% for stat in statistics %}
+            <div class="stat-card">
+                {% if stat.icon %}
+                <div class="stat-icon"><i class="{{ stat.icon }}"></i></div>
+                {% endif %}
+                <div class="stat-value" data-count="{{ stat.value }}">{{ stat.value }}{{ stat.suffix }}</div>
+                <div class="stat-label">{{ stat.label }}</div>
+                {% if stat.description %}
+                <div class="stat-description">{{ stat.description }}</div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-egg"></i></div>
+                <div class="stat-value">50,000+</div>
+                <div class="stat-label">Layers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-drumstick-bite"></i></div>
+                <div class="stat-value">20,000+</div>
+                <div class="stat-label">Broilers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-map"></i></div>
+                <div class="stat-value">13</div>
+                <div class="stat-label">Acres of Land</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-value">52+</div>
+                <div class="stat-label">Direct Employment</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-value">300,000</div>
+                <div class="stat-label">Target Layers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-value">80,000</div>
+                <div class="stat-label">Target Broilers</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Value Addition -->
+<section class="value-addition section-padding bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Value Addition</h2>
+            <p>Our commitment to creating maximum value from poultry products</p>
+        </div>
+        <div class="value-grid">
+            {% for item in value_additions %}
+            <div class="value-card">
+                <div class="value-icon"><i class="{{ item.icon }}"></i></div>
+                <h3>{{ item.title }}</h3>
+                <div class="value-description">{{ item.description|safe }}</div>
+            </div>
+            {% empty %}
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-egg"></i></div>
+                <h3>Egg Production</h3>
+                <p>High-quality eggs from 50,000+ layers with plans to expand to 300,000</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-drumstick-bite"></i></div>
+                <h3>Broiler Production</h3>
+                <p>20,000+ broilers with premium meat processing and value addition</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-flask"></i></div>
+                <h3>Egg Processing</h3>
+                <p>Egg white, egg yolk, and eggshell flour for industrial use</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-products section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Products</h2>
+            <p>Premium poultry products for discerning customers</p>
+        </div>
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <i class="fas fa-egg" style="font-size: 4rem; padding: 2rem;"></i>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description|safe|truncatewords_html:15 }}</p>
+                    {% if product.price %}
+                    <div class="product-price">{{ product.price }} {{ product.unit }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-egg" style="font-size: 4rem; padding: 2rem;"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Premium Eggs</h3>
+                    <p>Grade AA eggs from ISA Brown layers</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-drumstick" style="font-size: 4rem; padding: 2rem;"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Broiler Meat</h3>
+                    <p>Fresh, high-quality chicken meat</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-flask" style="font-size: 4rem; padding: 2rem;"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Eggshell Flour</h3>
+                    <p>Rich in calcium for feed production</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'products' %}" class="btn btn-outline">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- Process Steps -->
+<section class="process-section section-padding bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Process</h2>
+            <p>From farm to table - our commitment to quality at every step</p>
+        </div>
+        <div class="process-timeline">
+            {% for step in process_steps %}
+            <div class="process-step">
+                <div class="step-number">{{ step.step_number }}</div>
+                <div class="step-content">
+                    <h3>{{ step.title }}</h3>
+                    <div class="step-description">{{ step.description|safe }}</div>
+                    <div class="step-icon"><i class="{{ step.icon }}"></i></div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Breeding</h3>
+                    <p>ISA Brown layers and Cobb 500 broilers from Kenchic</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Feeding & Care</h3>
+                    <p>Home-formulated nutrition and veterinary care</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Processing</h3>
+                    <p>State-of-the-art processing with FSSC 22000 standards</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Distribution</h3>
+                    <p>Cold chain logistics to ensure freshness</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Financial Projections Chart -->
+<section class="financial-section section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2>Financial Growth Projections</h2>
+            <p>Our roadmap for sustainable growth and value creation</p>
+        </div>
+        <div class="financial-chart-container">
+            <canvas id="financialChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials section-padding bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Our Customers Say</h2>
+            <p>Testimonials from our valued partners and customers</p>
+        </div>
+        <div class="testimonial-grid">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    {% for i in ""|ljust:testimonial.rating %}
+                    <i class="fas fa-star"></i>
+                    {% endfor %}
+                </div>
+                <div class="testimonial-content">{{ testimonial.content|safe }}</div>
+            <div class="testimonial-author">
+    {% if testimonial.photo %}
+    <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.name }}">
+    {% endif %}
+    <div>
+        <strong>{{ testimonial.name }}</strong>
+        <span>{{ testimonial.position }}{% if testimonial.company %} - {{ testimonial.company }}{% endif %}</span>
+    </div>
+</div>
+            </div>
+            {% empty %}
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-content">"AJ Poultry provides the highest quality eggs and poultry products in the region. Their commitment to quality is unmatched."</div>
+                <div class="testimonial-author">
+                    <div>
+                        <strong>John Mwangi</strong>
+                        <span>Restaurant Owner - Mombasa</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Common questions about our products and services</p>
+        </div>
+        <div class="faq-grid">
+            {% for faq in faqs %}
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>{{ faq.question }}</h4>
+                    <button class="faq-toggle"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="faq-answer">{{ faq.answer|safe }}</div>
+            </div>
+            {% empty %}
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>What breeds of layers do you use?</h4>
+                    <button class="faq-toggle"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="faq-answer">We use ISA Brown layers, known for their exceptional egg production and adaptability to Kenyan conditions.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Where do you source your day-old chicks?</h4>
+                    <button class="faq-toggle"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="faq-answer">We source our day-old chicks from Kenchic Limited, a reputable supplier of quality poultry breeds.</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Preview -->
+<section class="gallery-preview section-padding bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Gallery</h2>
+            <p>A glimpse into our state-of-the-art facilities</p>
+        </div>
+        <div class="gallery-grid">
+            {% for image in gallery_images %}
+            <div class="gallery-item">
+                {% if image.image %}
+                <img src="{{ image.image.url }}" alt="{{ image.title|default:'Gallery image' }}">
+                {% else %}
+                <div style="background:#e0e0e0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#999;">
+                    <i class="fas fa-image" style="font-size:3rem;"></i>
+                </div>
+                {% endif %}
+                {% if image.title %}
+                <div class="gallery-item-overlay">
+                    <h4>{{ image.title }}</h4>
+                    <p>{{ image.description|truncatechars:50 }}</p>
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/2d5a3d/ffffff?text=AJ+Poultry" alt="Gallery placeholder">
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/2d5a3d/ffffff?text=AJ+Poultry" alt="Gallery placeholder">
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/2d5a3d/ffffff?text=AJ+Poultry" alt="Gallery placeholder">
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/2d5a3d/ffffff?text=AJ+Poultry" alt="Gallery placeholder">
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'gallery' %}" class="btn btn-outline">View Full Gallery</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Financial Chart
+        const ctx = document.getElementById('financialChart');
+        if (ctx) {
+            // Try to fetch data from API, or use fallback
+            fetch('/admin-panel/financial/?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        const years = data.map(d => d.year);
+                        const revenues = data.map(d => d.revenue);
+                        const netEarnings = data.map(d => d.net_earnings);
+                        
+                        new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: years,
+                                datasets: [
+                                    {
+                                        label: 'Revenue (Ksh)',
+                                        data: revenues,
+                                        backgroundColor: 'rgba(45, 90, 61, 0.8)',
+                                        borderColor: 'rgba(45, 90, 61, 1)',
+                                        borderWidth: 1
+                                    },
+                                    {
+                                        label: 'Net Earnings (Ksh)',
+                                        data: netEarnings,
+                                        backgroundColor: 'rgba(26, 58, 42, 0.8)',
+                                        borderColor: 'rgba(26, 58, 42, 1)',
+                                        borderWidth: 1
+                                    }
+                                ]
+                            },
+                            options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: 'Financial Growth Projections (Years 1-5)'
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        ticks: {
+                                            callback: function(value) {
+                                                return 'Ksh ' + value.toLocaleString();
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    } else {
+                        useFallbackData(ctx);
+                    }
+                })
+                .catch(() => {
+                    useFallbackData(ctx);
+                });
+        }
+        
+        function useFallbackData(ctx) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+                    datasets: [
+                        {
+                            label: 'Revenue (Ksh)',
+                            data: [259740000, 425040000, 689040000, 877140000, 985740000],
+                            backgroundColor: 'rgba(45, 90, 61, 0.8)',
+                            borderColor: 'rgba(45, 90, 61, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Net Earnings (Ksh)',
+                            data: [-28334636, 34107986, 64443772, 128475826, 159054978],
+                            backgroundColor: 'rgba(212, 167, 71, 0.8)',
+                            borderColor: 'rgba(212, 167, 71, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Financial Growth Projections (Years 1-5)'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'Ksh ' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
